@@ -1,0 +1,133 @@
+/* ===== General Styles ===== */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #ff9a9e, #e40400, #fbc2eb, #a6c1ee);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Music Player Box ===== */
+.music-player {
+  width: 350px;
+  max-width: 90%;
+  background: rgba(243, 239, 239, 0.9);
+  padding: 20px;
+  border-radius: 25px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  color: #131313;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-player:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.35);
+}
+
+/* ===== Song Info ===== */
+.song-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.song-info img {
+  width: 80px;
+  height: 80px;
+  border-radius: 15px;
+  object-fit: cover;
+  border: 2px solid #0ada1c;
+}
+
+.song-details h3 {
+  margin: 0;
+  font-size: 1.2em;
+  color: #fafafa;
+}
+
+.song-details p {
+  margin: 5px 0 0 0;
+  color: #555;
+  font-size: 0.9em;
+}
+
+/* ===== Controls ===== */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 20px 0;
+}
+
+.controls button {
+  background: #ff6a95;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.controls button:hover {
+  background: #4bdbff;
+  transform: scale(1.15);
+}
+
+.controls button:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* ===== Progress Bar ===== */
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: #eee;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #4be7ff, #ff6a95, #fbc2eb);
+  animation: progressAnimation 6s linear infinite;
+  border-radius: 5px;
+}
+
+@keyframes progressAnimation {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 400px) {
+  .music-player {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .song-info img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .controls button {
+    font-size: 20px;
+    padding: 12px;
+  }
+}
